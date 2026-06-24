@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- ================================================================
+         Form view
+         ================================================================ -->
+    <record id="view_assign_role_template_wizard_form" model="ir.ui.view">
+        <field name="name">nexus.access.assign.role.template.wizard.form</field>
+        <field name="model">nexus.access.assign.role.template.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Assign Role Templates to Users">
+                <group>
+                    <group string="What to assign">
+                        <field
+                            name="template_ids"
+                            widget="many2many_tags"
+                            placeholder="Select one or more role templates..."
+                        />
+                    </group>
+                    <group string="Who to assign to">
+                        <field
+                            name="user_ids"
+                            widget="many2many_tags"
+                            placeholder="Select one or more internal users..."
+                        />
+                    </group>
+                </group>
+
+                <group string="Options">
+                    <field name="replace_existing_template_groups"/>
+                </group>
+
+                <group string="Behaviour">
+                    <field name="note" nolabel="1" readonly="1"/>
+                </group>
+
+                <footer>
+                    <button
+                        name="action_apply"
+                        type="object"
+                        string="Apply"
+                        class="btn-primary"
+                    />
+                    <button string="Cancel" class="btn-secondary" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <!-- ================================================================
+         Window action  (also used by top-level menu)
+         ================================================================ -->
+    <record id="action_assign_role_template_wizard" model="ir.actions.act_window">
+        <field name="name">Assign Role Templates</field>
+        <field name="res_model">nexus.access.assign.role.template.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+
+</odoo>

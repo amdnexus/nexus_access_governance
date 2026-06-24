@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!--
+        Seed data for Access Risk Rules.
+
+        Only reference groups that are guaranteed to exist in the base module so
+        that the module installs cleanly without Accounting, HR, Inventory, etc.
+
+        Rules for optional-module groups (e.g. account.group_account_manager,
+        stock.group_stock_manager) should be added manually by the administrator
+        after those modules are installed, or via a separate bridge module.
+    -->
+    <data noupdate="1">
+
+        <record id="risk_rule_settings_admin" model="nexus.access.risk.rule">
+            <field name="name">Settings / Technical Administration Access</field>
+            <field name="group_id" ref="base.group_system"/>
+            <field name="severity">critical</field>
+            <field name="description">
+                The user has access to Odoo Settings and the Technical menu.
+                This is the highest privilege level in Odoo — the user can
+                modify system configuration, install modules, and manage all
+                security settings.
+            </field>
+            <field name="recommendation">
+                Grant only to dedicated system administrators.  Review this
+                assignment periodically and revoke when the business need ends.
+            </field>
+        </record>
+
+        <record id="risk_rule_erp_manager" model="nexus.access.risk.rule">
+            <field name="name">ERP / Access Rights Management</field>
+            <field name="group_id" ref="base.group_erp_manager"/>
+            <field name="severity">high</field>
+            <field name="description">
+                The user can manage other users, assign groups, and control
+                access rights across the system without full technical/settings
+                access.
+            </field>
+            <field name="recommendation">
+                Limit to HR administrators or IT managers who are responsible
+                for user provisioning.  Audit periodically.
+            </field>
+        </record>
+
+    </data>
+</odoo>

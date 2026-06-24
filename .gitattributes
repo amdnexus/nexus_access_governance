@@ -1,0 +1,13 @@
+# Normalize line endings to LF on commit for all text files.
+# This keeps the repo consistent across Windows, macOS, and Linux,
+# and matches Odoo's own source convention.
+* text=auto eol=lf
+
+# Explicitly mark binary files so git never touches them.
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.ico binary
+*.pdf binary
+*.zip binary

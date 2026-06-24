@@ -1,0 +1,162 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- ================================================================
+         List (tree) view
+         ================================================================ -->
+    <record id="view_nexus_access_role_template_list" model="ir.ui.view">
+        <field name="name">nexus.access.role.template.list</field>
+        <field name="model">nexus.access.role.template</field>
+        <field name="arch" type="xml">
+            <list string="Role Templates" decoration-muted="not active">
+                <field name="name"/>
+                <field name="group_count" string="Groups"/>
+                <field name="user_count" string="Users"/>
+                <field name="active" column_invisible="True"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- ================================================================
+         Form view
+         ================================================================ -->
+    <record id="view_nexus_access_role_template_form" model="ir.ui.view">
+        <field name="name">nexus.access.role.template.form</field>
+        <field name="model">nexus.access.role.template</field>
+        <field name="arch" type="xml">
+            <form string="Role Template">
+                <header>
+                    <button
+                        name="action_open_assign_wizard"
+                        type="object"
+                        string="Assign to Users"
+                        class="btn-primary"
+                        groups="nexus_access_governance.group_nexus_access_manager"
+                    />
+                </header>
+                <sheet>
+                    <!-- Smart buttons -->
+                    <div class="oe_button_box" name="button_box">
+                        <button
+                            name="action_view_users"
+                            type="object"
+                            class="oe_stat_button"
+                            icon="fa-users"
+                        >
+                            <field name="user_count" widget="statinfo" string="Users"/>
+                        </button>
+                        <!-- Group count is display-only; groups are managed in the notebook tab below. -->
+                        <button class="oe_stat_button" icon="fa-lock" type="object" name="action_open_assign_wizard"
+                                groups="nexus_access_governance.group_nexus_access_manager">
+                            <field name="group_count" widget="statinfo" string="Groups"/>
+                        </button>
+                    </div>
+
+                    <widget name="web_ribbon" title="Archived" bg_color="text-bg-danger" invisible="active"/>
+
+                    <div class="oe_title">
+                        <label for="name"/>
+                        <h1>
+                            <field name="name" placeholder="e.g. Accounts Payable Clerk"/>
+                        </h1>
+                    </div>
+
+                    <group>
+                        <group>
+                            <field name="active"/>
+                        </group>
+                    </group>
+
+                    <group string="Description">
+                        <field
+                            name="description"
+                            nolabel="1"
+                            placeholder="Describe the business purpose of this role template..."
+                        />
+                    </group>
+
+                    <notebook>
+                        <!-- Groups tab: the editable list of groups assigned to this template -->
+                        <page string="Groups" name="groups">
+                            <field name="line_ids">
+                                <list editable="bottom">
+                                    <field name="module_category_id" readonly="1" optional="show"/>
+                                    <field name="group_id"/>
+                                    <field name="note" optional="show"/>
+                                </list>
+                            </field>
+                        </page>
+
+                        <!-- Users tab: read-only overview of which users hold this template -->
+                        <page string="Assigned Users" name="assigned_users">
+                            <field
+                                name="user_ids"
+                                readonly="1"
+                                widget="many2many"
+                            >
+                                <list>
+                                    <field name="name"/>
+                                    <field name="login"/>
+                                    <field name="nexus_access_risk_level" optional="show"/>
+                                </list>
+                            </field>
+                        </page>
+
+                        <!-- Notes tab: risk notes and future expansion area -->
+                        <page string="Notes" name="notes">
+                            <field
+                                name="risk_note"
+                                nolabel="1"
+                                placeholder="Risk and governance notes will appear here in future versions..."
+                                readonly="1"
+                            />
+                        </page>
+                    </notebook>
+                </sheet>
+
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <!-- ================================================================
+         Search view
+         ================================================================ -->
+    <record id="view_nexus_access_role_template_search" model="ir.ui.view">
+        <field name="name">nexus.access.role.template.search</field>
+        <field name="model">nexus.access.role.template</field>
+        <field name="arch" type="xml">
+            <search string="Search Role Templates">
+                <field name="name" string="Template Name"/>
+                <field name="line_ids" string="Group" filter_domain="[('line_ids.group_id.name', 'ilike', self)]"/>
+                <separator/>
+                <filter string="Active" name="active" domain="[('active', '=', True)]"/>
+                <filter string="Archived" name="archived" domain="[('active', '=', False)]"/>
+                <group expand="0" string="Group By">
+                    <filter string="Name" name="groupby_name" context="{'group_by': 'name'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <!-- ================================================================
+         Window action
+         ================================================================ -->
+    <record id="action_nexus_access_role_template" model="ir.actions.act_window">
+        <field name="name">Role Templates</field>
+        <field name="res_model">nexus.access.role.template</field>
+        <field name="view_mode">list,form</field>
+        <field name="search_view_id" ref="view_nexus_access_role_template_search"/>
+        <field name="context">{'search_default_active': 1}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Create your first Role Template
+            </p>
+            <p>
+                Role templates let you map business-friendly roles to Odoo security
+                groups and assign them to users in bulk via the assignment wizard.
+            </p>
+        </field>
+    </record>
+
+</odoo>

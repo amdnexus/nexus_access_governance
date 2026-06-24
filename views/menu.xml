@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- ================================================================
+         Top-level application menu
+         ================================================================ -->
+    <menuitem
+        id="menu_nexus_access_governance_root"
+        name="Nexus Access Governance"
+        sequence="20"
+        groups="nexus_access_governance.group_nexus_access_user"
+    />
+
+    <!-- ================================================================
+         Sub-menus
+         ================================================================ -->
+
+    <!-- Role Templates: visible to all governance users -->
+    <menuitem
+        id="menu_nexus_access_role_templates"
+        name="Role Templates"
+        parent="menu_nexus_access_governance_root"
+        action="action_nexus_access_role_template"
+        sequence="10"
+        groups="nexus_access_governance.group_nexus_access_user"
+    />
+
+    <!-- Access Risk Rules: visible to all governance users -->
+    <menuitem
+        id="menu_nexus_access_risk_rules"
+        name="Access Risk Rules"
+        parent="menu_nexus_access_governance_root"
+        action="action_nexus_access_risk_rule"
+        sequence="20"
+        groups="nexus_access_governance.group_nexus_access_user"
+    />
+
+    <!-- Compare Users: visible to all governance users -->
+    <menuitem
+        id="menu_nexus_access_compare_users"
+        name="Compare Users"
+        parent="menu_nexus_access_governance_root"
+        action="action_compare_users_wizard"
+        sequence="30"
+        groups="nexus_access_governance.group_nexus_access_user"
+    />
+
+    <!-- Assign Role Templates: managers only -->
+    <menuitem
+        id="menu_nexus_access_assign_template"
+        name="Assign Role Templates"
+        parent="menu_nexus_access_governance_root"
+        action="action_assign_role_template_wizard"
+        sequence="40"
+        groups="nexus_access_governance.group_nexus_access_manager"
+    />
+
+</odoo>

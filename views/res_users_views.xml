@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!--
+        Extends the native res.users form view with an "Access Governance" tab.
+        The tab is visible only to Nexus Access Governance Users (and Managers,
+        since Manager implies User).  No existing fields or tabs are modified.
+    -->
+    <record id="view_res_users_form_nexus_access" model="ir.ui.view">
+        <field name="name">res.users.form.nexus.access.governance</field>
+        <field name="model">res.users</field>
+        <field name="inherit_id" ref="base.view_users_form"/>
+        <field name="arch" type="xml">
+
+            <xpath expr="//notebook" position="inside">
+                <page
+                    string="Access Governance"
+                    name="nexus_access_governance"
+                    groups="nexus_access_governance.group_nexus_access_user"
+                >
+                    <group>
+                        <group string="Role Templates">
+                            <field
+                                name="nexus_access_template_ids"
+                                widget="many2many_tags"
+                                readonly="1"
+                                help="Role templates currently assigned to this user."
+                            />
+                        </group>
+                        <group string="Risk Assessment">
+                            <field
+                                name="nexus_access_risk_level"
+                                readonly="1"
+                            />
+                        </group>
+                    </group>
+                    <group string="Risk Summary" invisible="not nexus_access_risk_summary">
+                        <field
+                            name="nexus_access_risk_summary"
+                            nolabel="1"
+                            readonly="1"
+                            widget="text"
+                        />
+                    </group>
+                    <div invisible="nexus_access_risk_summary">
+                        <p class="text-muted">
+                            No active risk rules match this user's current group memberships.
+                        </p>
+                    </div>
+                </page>
+            </xpath>
+
+        </field>
+    </record>
+
+</odoo>

@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+
+        <!-- ============================================================
+             Module category
+             ============================================================ -->
+        <record id="module_category_nexus_access_governance" model="ir.module.category">
+            <field name="name">Nexus Access Governance</field>
+            <field name="description">
+                Manage user access governance, role templates, and access risk rules.
+            </field>
+            <field name="sequence">20</field>
+        </record>
+
+        <!-- ============================================================
+             Groups
+             ============================================================ -->
+
+        <!-- User: read-only access to templates, risk rules, and comparison tool. -->
+        <record id="group_nexus_access_user" model="res.groups">
+            <field name="name">User</field>
+            <field name="category_id" ref="module_category_nexus_access_governance"/>
+            <field name="comment">
+                Can view role templates and risk rules, and use the user comparison wizard.
+                Cannot create or modify governance records.
+            </field>
+        </record>
+
+        <!-- Manager: full governance rights; implies User group. -->
+        <record id="group_nexus_access_manager" model="res.groups">
+            <field name="name">Manager</field>
+            <field name="category_id" ref="module_category_nexus_access_governance"/>
+            <field name="implied_ids" eval="[(4, ref('group_nexus_access_user'))]"/>
+            <field name="comment">
+                Can create, edit and delete role templates and risk rules.
+                Can assign templates to users via the assignment wizard.
+            </field>
+        </record>
+
+    </data>
+</odoo>

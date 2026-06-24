@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- ================================================================
+         Form view
+         ================================================================ -->
+    <record id="view_compare_users_wizard_form" model="ir.ui.view">
+        <field name="name">nexus.access.compare.users.wizard.form</field>
+        <field name="model">nexus.access.compare.users.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Compare User Access">
+                <group string="Select Users to Compare">
+                    <field name="user_a_id" placeholder="User A"/>
+                    <field name="user_b_id" placeholder="User B"/>
+                </group>
+
+                <!-- Summary counts — only visible after both users are selected -->
+                <group string="Summary" invisible="not user_a_id or not user_b_id">
+                    <group>
+                        <field name="shared_group_ids" widget="many2many_tags" readonly="1" string="Shared Groups"/>
+                    </group>
+                    <group>
+                        <field name="only_user_a_group_ids" widget="many2many_tags" readonly="1" string="Only User A"/>
+                        <field name="only_user_b_group_ids" widget="many2many_tags" readonly="1" string="Only User B"/>
+                    </group>
+                </group>
+
+                <!-- Detailed HTML result -->
+                <group string="Detailed Comparison" invisible="not result_html">
+                    <field name="result_html" nolabel="1" readonly="1"/>
+                </group>
+
+                <footer>
+                    <button string="Close" class="btn-secondary" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <!-- ================================================================
+         Window action  (also used by top-level menu)
+         ================================================================ -->
+    <record id="action_compare_users_wizard" model="ir.actions.act_window">
+        <field name="name">Compare Users</field>
+        <field name="res_model">nexus.access.compare.users.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+
+</odoo>

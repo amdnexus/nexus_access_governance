@@ -1,0 +1,110 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- ================================================================
+         List view
+         ================================================================ -->
+    <record id="view_nexus_access_risk_rule_list" model="ir.ui.view">
+        <field name="name">nexus.access.risk.rule.list</field>
+        <field name="model">nexus.access.risk.rule</field>
+        <field name="arch" type="xml">
+            <list
+                string="Access Risk Rules"
+                decoration-danger="severity == 'critical'"
+                decoration-warning="severity == 'high'"
+                decoration-info="severity == 'medium'"
+                decoration-muted="not active"
+            >
+                <field name="name"/>
+                <field name="group_id"/>
+                <field name="severity"/>
+                <field name="active" column_invisible="True"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- ================================================================
+         Form view
+         ================================================================ -->
+    <record id="view_nexus_access_risk_rule_form" model="ir.ui.view">
+        <field name="name">nexus.access.risk.rule.form</field>
+        <field name="model">nexus.access.risk.rule</field>
+        <field name="arch" type="xml">
+            <form string="Access Risk Rule">
+                <sheet>
+                    <widget name="web_ribbon" title="Archived" bg_color="text-bg-danger" invisible="active"/>
+
+                    <div class="oe_title">
+                        <label for="name"/>
+                        <h1>
+                            <field name="name" placeholder="e.g. Accounting Manager Access"/>
+                        </h1>
+                    </div>
+
+                    <group>
+                        <group>
+                            <field name="group_id"/>
+                            <field name="severity"/>
+                            <field name="active"/>
+                        </group>
+                    </group>
+
+                    <group>
+                        <group string="Why is this risky?">
+                            <field name="description" nolabel="1" placeholder="Explain the risk this group poses..."/>
+                        </group>
+                        <group string="Recommendation">
+                            <field name="recommendation" nolabel="1" placeholder="What action should an admin take?"/>
+                        </group>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- ================================================================
+         Search view
+         ================================================================ -->
+    <record id="view_nexus_access_risk_rule_search" model="ir.ui.view">
+        <field name="name">nexus.access.risk.rule.search</field>
+        <field name="model">nexus.access.risk.rule</field>
+        <field name="arch" type="xml">
+            <search string="Search Risk Rules">
+                <field name="name"/>
+                <field name="group_id"/>
+                <separator/>
+                <filter string="Critical" name="critical" domain="[('severity', '=', 'critical')]"/>
+                <filter string="High" name="high" domain="[('severity', '=', 'high')]"/>
+                <filter string="Medium" name="medium" domain="[('severity', '=', 'medium')]"/>
+                <filter string="Low" name="low" domain="[('severity', '=', 'low')]"/>
+                <separator/>
+                <filter string="Active" name="active" domain="[('active', '=', True)]"/>
+                <filter string="Archived" name="archived" domain="[('active', '=', False)]"/>
+                <group expand="0" string="Group By">
+                    <filter string="Severity" name="groupby_severity" context="{'group_by': 'severity'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <!-- ================================================================
+         Window action
+         ================================================================ -->
+    <record id="action_nexus_access_risk_rule" model="ir.actions.act_window">
+        <field name="name">Access Risk Rules</field>
+        <field name="res_model">nexus.access.risk.rule</field>
+        <field name="view_mode">list,form</field>
+        <field name="search_view_id" ref="view_nexus_access_risk_rule_search"/>
+        <field name="context">{'search_default_active': 1}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Create your first Risk Rule
+            </p>
+            <p>
+                Risk rules flag specific Odoo security groups as carrying a risk level.
+                Users who hold those groups will show a risk warning on their profile.
+            </p>
+        </field>
+    </record>
+
+</odoo>

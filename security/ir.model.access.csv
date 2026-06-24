@@ -1,0 +1,9 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+nexus_access_role_template_user,nexus.access.role.template (User),model_nexus_access_role_template,nexus_access_governance.group_nexus_access_user,1,0,0,0
+nexus_access_role_template_manager,nexus.access.role.template (Manager),model_nexus_access_role_template,nexus_access_governance.group_nexus_access_manager,1,1,1,1
+nexus_access_role_template_line_user,nexus.access.role.template.line (User),model_nexus_access_role_template_line,nexus_access_governance.group_nexus_access_user,1,0,0,0
+nexus_access_role_template_line_manager,nexus.access.role.template.line (Manager),model_nexus_access_role_template_line,nexus_access_governance.group_nexus_access_manager,1,1,1,1
+nexus_access_risk_rule_user,nexus.access.risk.rule (User),model_nexus_access_risk_rule,nexus_access_governance.group_nexus_access_user,1,0,0,0
+nexus_access_risk_rule_manager,nexus.access.risk.rule (Manager),model_nexus_access_risk_rule,nexus_access_governance.group_nexus_access_manager,1,1,1,1
+nexus_access_assign_wizard_manager,nexus.access.assign.role.template.wizard (Manager),model_nexus_access_assign_role_template_wizard,nexus_access_governance.group_nexus_access_manager,1,1,1,1
+nexus_access_compare_wizard_user,nexus.access.compare.users.wizard (User),model_nexus_access_compare_users_wizard,nexus_access_governance.group_nexus_access_user,1,1,1,1
